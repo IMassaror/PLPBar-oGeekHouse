@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barão Geek House - Nova Experiência</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">⚔️ Barão Geek House</div>
+        <div class="nav-links">
+            <button class="active" data-target="aba-loja">Vitrine & Checkout</button>
+            <button data-target="aba-rastreio">Acompanhar Pedido</button>
+            <button data-target="aba-admin" style="color: #a0a0a0;">⚙️ Painel PLP</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div id="aba-loja" class="tab-content active">
+            <h2 style="margin-bottom: 1.5rem;">Singles em Destaque</h2>
+            <div class="grid-produtos">
+                <div class="produto-card">
+                    <div class="img-placeholder">Imagem Magic Foil</div>
+                    <h3>Black Lotus (Proxy)</h3>
+                    <p class="preco">R$ 150,00</p>
+                    <button class="btn-primary" id="btn-comprar-1">Comprar</button>
+                </div>
+                <div class="produto-card">
+                    <div class="img-placeholder">Imagem Pokémon HT</div>
+                    <h3>Charizard Base Set</h3>
+                    <p class="preco">R$ 850,00</p>
+                    <button class="btn-primary" id="btn-comprar-2">Comprar</button>
+                </div>
+            </div>
+
+            <div id="checkout-section" class="form-section" style="display: none;">
+                <h3 style="margin-bottom: 1rem; color: #ff6600;">Finalizar Compra - Entrega</h3>
+                
+                <div class="form-group">
+                    <label>CEP</label>
+                    <input type="text" id="cep" placeholder="Digite seu CEP" maxlength="9">
+                    <button class="btn-link" id="btn-toggle-reversa">Não sei meu CEP</button>
+                </div>
+
+                <div id="busca-reversa-box" class="busca-reversa-box">
+                    <p style="font-size: 0.85rem; margin-bottom: 1rem;">Preencha para descobrir seu CEP:</p>
+                    <div class="row">
+                        <div>
+                            <label>Estado (UF)</label>
+                            <select id="rev-uf">
+                                <option value="SP">São Paulo</option>
+                                <option value="RJ">Rio de Janeiro</option>
+                                <option value="MG">Minas Gerais</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Cidade</label>
+                            <input type="text" id="rev-cidade" placeholder="Ex: Campinas">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 1rem;">
+                        <label>Nome da Rua (Mín. 3 letras)</label>
+                        <input type="text" id="rev-rua" placeholder="Ex: Oswaldo">
+                    </div>
+                    <button class="btn-primary" id="btn-buscar-reversa" style="padding: 0.5rem; margin-top: 0;">Buscar Endereço</button>
+                    <div id="resultado-reverso"></div>
+                </div>
+
+                <div class="form-group"><label>Rua</label><input type="text" id="rua" readonly></div>
+                <div class="row">
+                    <div><label>Número</label><input type="text" id="numero"></div>
+                    <div><label>Complemento</label><input type="text" id="complemento"></div>
+                </div>
+                <div class="row">
+                    <div><label>Bairro</label><input type="text" id="bairro" readonly></div>
+                    <div><label>Cidade</label><input type="text" id="cidade" readonly></div>
+                </div>
+                
+                <button class="btn-primary" id="btn-finalizar-pedido">Pagar e Finalizar Pedido</button>
+            </div>
+        </div>
+
+        <div id="aba-rastreio" class="tab-content">
+            <div class="form-section">
+                <h2 style="margin-bottom: 1rem; color: #ff6600;">Rastreamento Inteligente</h2>
+                <p style="font-size: 0.9rem; color: #a0a0a0; margin-bottom: 1.5rem;">Acompanhe sua encomenda diretamente no nosso site.</p>
+                
+                <div class="form-group">
+                    <label>Código de Rastreio ou CPF</label>
+                    <input type="text" id="codigo-rastreio" placeholder="Ex: BR123456789BR">
+                </div>
+                <button class="btn-primary" id="btn-rastrear">Buscar Encomenda</button>
+
+                <div id="timeline-rastreio" class="timeline">
+                    <div class="timeline-event">
+                        <div class="event-date">Hoje, 14:30</div>
+                        <div class="event-status">Objeto em trânsito</div>
+                        <div style="font-size: 0.85rem; color: #a0a0a0;">De Cajamar/SP para Campinas/SP</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="aba-admin" class="tab-content">
+            <div class="form-section" style="max-width: 800px;">
+                <h2 style="margin-bottom: 1rem; color: #ff6600;">Expedição e Logística (CWS)</h2>
+                <p style="font-size: 0.9rem; color: #a0a0a0; margin-bottom: 1.5rem;">Painel de integração com a API.</p>
+                
+                <table style="width: 100%; text-align: left; border-collapse: collapse; margin-bottom: 1.5rem;">
+                    <tr style="border-bottom: 1px solid #333; color: #a0a0a0;">
+                        <th style="padding: 0.5rem;">Gerar?</th>
+                        <th style="padding: 0.5rem;">Pedido</th>
+                        <th style="padding: 0.5rem;">Cliente</th>
+                        <th style="padding: 0.5rem;">Status</th>
+                    </tr>
+                    <tbody id="tabela-pedidos">
+                        <tr style="border-bottom: 1px solid #333;">
+                            <td colspan="4" style="padding: 1rem; text-align: center; color: #a0a0a0;">Nenhum pedido faturado ainda.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <button class="btn-primary" id="btn-gerar-plp" style="background: #28a745;">Gerar PLP e Imprimir Etiquetas</button>
+                <div id="msg-plp" style="margin-top: 1rem; color: #28a745; display: none; font-weight: bold;"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
